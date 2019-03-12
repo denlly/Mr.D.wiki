@@ -27,6 +27,8 @@ kubectl
 sudo yum install ansible
 ```
 
+## 免密登录设置
+
 ## 安装 kubelet kubeadm kubectl 
 ``` shell
 cat <<EOF > /etc/yum.repos.d/kubernetes.repo
@@ -70,6 +72,7 @@ yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
 
 systemctl enable kubelet
 ```
+
 
 # 参考
 
