@@ -73,5 +73,6 @@ systemctl enable kubelet
 
 # 参考
 
-[Installing kubeadm](https://kubernetes.io/docs/setup/independent/install-kubeadm/#before-you-begin)
-[Kubernetes Cluster with Containerd](https://github.com/containerd/cri/blob/master/contrib/ansible/README.md)
+- [Installing kubeadm](https://kubernetes.io/docs/setup/independent/install-kubeadm/#before-you-begin)
+- [Kubernetes Cluster with Containerd](https://github.com/containerd/cri/blob/master/contrib/ansible/README.md)
+- [ansible](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html)
