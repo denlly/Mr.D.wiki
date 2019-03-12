@@ -1,0 +1,15 @@
+        - gcc
+        - gcc-c++
+        - wget
+        - telnet
+        - net-tools
+        - tar
+        - unzip
+        - ntpdate
+        - yum-utils
+        - device-mapper-persistent-data
+        - conntrack-tools
+        - libseccomp
+        - libtool-ltdl
+        - socat
+        - libselinux-python
