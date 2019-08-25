@@ -4,17 +4,15 @@
 
 ```js
 // cookie.js
-const http = require("http")
-http
-    .createServer((req, res) => {
-        if(req.url === '/favicon.ico'){
+const http = require('http');
+http.createServer((req, res) => {
+        if (req.url === 'favicon.ico') {
             res.end('');
             return;
         }
         // 观察cookie存在
-        console.log('cookie:', req.headers.cookie);  //第一次访问返回 undefined
-        // 设置cookie
-        res.setHeader('Set-Cookie', 'cookie1=abc;'); //在response 上设置cookie
+        console.log('cookie:', req.headers.cookie);
+        res.setHeader("Set-Cookie", 'my_cookie=Im a handsome person');
         res.end('hello cookie!!');
     })
     .listen(3000)
