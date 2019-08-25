@@ -5,12 +5,14 @@
 ```js
 // cookie.js
 const http = require('http');
+const session = {};
+
 http.createServer((req, res) => {
         if (req.url === 'favicon.ico') {
             res.end('');
             return;
         }
-        // 观察cookie存在
+        // 观察cookie存在，当然第一次是 是没有cookie的
         console.log('cookie:', req.headers.cookie);
         res.setHeader("Set-Cookie", 'my_cookie=Im a handsome person');
         res.end('hello cookie!!');
@@ -36,33 +38,34 @@ http.createServer((req, res) => {
 
 ```js
  // app.js
-const koa = require('koa')
-const app = new koa()
-const session = require('koa-session')
-// 签名key keys作用 用来对cookie进行签名 app.keys = ['some secret'];
-// 配置项
-const SESS_CONFIG = {
-key: 'kkb:sess', 
-// cookie键名 
-maxAge: 86400000, 
-// 有效期，默认一天 
-httpOnly: true, 
-// 仅服务器修改 
-signed: true, 
-// 签名cookie
-};
-// 注册
-app.use(session(SESS_CONFIG, app));
-// 测试 
+const Koa = require('koa');
+const app = new Koa();
+const session = require('koa-session');
+app.keys = ['my secret']
+
+const SESSION_CONFIG = {
+    // cookie键名 
+    key: 'D:Session',
+    // 有效期，默认一天 
+    maxAge: 60 * 12 * 24,
+    // 客户端无法获取
+    httpOnly: true,
+    // 签名cookie
+    // 有签名，就会在Response.headers有下面这句话
+    // Set-Cookie: D:Session.sig=l0Z0oplLco9SCX6BYEE-txGyO9k; path=/; expires=Sun, 25 Aug 2019 22:20:34 GMT; httponly
+    signed: true,
+}
+app.use(session(SESSION_CONFIG, app));
 app.use(ctx => {
-  if (ctx.path === '/favicon.ico') return; // 获取
-  let n = ctx.session.count || 0;
-  // 设置
-  ctx.session.count = ++n;
-  ctx.body = '第' + n + '次访问';
-});
+    if (ctx.path === '/favicon.ico') {
+        return;
+    }
+    let n = ctx.session.count || 0;
+    console.log(n)
+    ctx.session.count = ++n,
+        ctx.body = `hello Mr.D! You visited ${ctx.session.count} times`;
+})
 app.listen(3000)
- 
 ```
 
 ### 使用 Redis 存储session
@@ -87,7 +90,7 @@ const redisClient = redis.createClient(6379, "localhost");
 const wrapper = require('co-redis');
 const client = wrapper(redisClient);
 app.use(session({
-key:'kkb:sess',
+key:'Mr-D:sess',
 store: redisStore({client}) // 此处可以不必指定client
 }, app));
 app.use(async (ctx,next) => {
