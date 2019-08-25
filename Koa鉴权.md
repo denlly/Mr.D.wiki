@@ -361,6 +361,7 @@ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7InVzZXJuYW1lIjoiYWJjIiwicGFzc3d
 > 2. 验证:默认使用hs256算法对hs256算法对令牌中数据签名并将结果和令牌中哈希比对
 
 > __HMAC__ SHA256 HMAC(Hash Message Authentication Code，散列消息鉴别码，基于密钥的Hash算法的认 证协议。消息鉴别码实现鉴别的原理是，用公开函数和密钥产生一个固定长度的值作为认证标识，用这个标 识鉴别消息的完整性。使用一个密钥生成一个固定大小的小数据块，即MAC，并将其加入到消息中，然后传 输。接收方利用与发送方共享的密钥进行鉴别认证等。
+
 > __BASE64__ 按照RFC2045的定义，Base64被定义为:Base64内容传送编码被设计用来把任意序列的8位字节描 述为一种不易被人直接识别的形式。(The Base64 Content-Transfer-Encoding is designed to represent arbitrary sequences of octets in a form that need not be humanly readable.) 常见于邮件、http加密， 截取http信息，你就会发现登录操作的用户名、密码字段通过BASE64编码的
 
 Beare
@@ -376,28 +377,38 @@ http://www.ruanyifeng.com/blog/2018/07/json_web_token-tutorial.html
 
 ```js
 // jsonwebtoken.js
-const jsonwebtoken = require('jsonwebtoken')
-const secret = '12345678'
+const jsonwebtoken = require('jsonwebtoken');
+const secret = '12345678';
+
 const opt = {
-  secret: 'jwt_secret',
-key: 'user' }
-const user = {
-  username: 'abc',
-  password: '111111'
+    secret: 'jwt_secret',
+    key: 'user',
 }
+const user = {
+    username: 'Mr_D',
+    password: 'this_is_a_password'
+}
+
 const token = jsonwebtoken.sign({
-  data: user,
-  // 设置 token 过期时间
-  exp: Math.floor(Date.now() / 1000) + (60 * 60),
+    data: user,
+    // 设置 token 过期时间
+    exp: Math.floor(Date.now() / 1000) + (60 * 60),
 }, secret)
+
 console.log('生成token:' + token)
-// 生成 token:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7InVzZXJuYW1lIjoiYWJjIiwicGFzc3dv cmQiOiIxMTExMTEifSwiZXhwIjoxNTQ2OTQyMzk1LCJpYXQiOjE1NDY5Mzg3OTV9.VPBCQgLB7XPBq3RdHK9WQM kPp3dw65JzEKm_LZZjP9Y
-console.log('解码:', jsonwebtoken.verify(token, secret, opt))
-// 解码: { data: { username: 'abc', password: '111111' },
-// exp: 1546942395,
-// iat: 1546938795 }
-
-
+// 生成token:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.cccc.OVqCcKo4axS2jvCCNF3BCaj4BjkGqCIhcQ3HI4K8UB0
+const verifyResult = jsonwebtoken.verify(token, secret, opt);
+console.log('解码:', verifyResult)
+/
+console.log('now', new Date().toUTCString(), ' ', new Date().getTime());
+console.log('exp', new Date(verifyResult.exp * 1000).toUTCString());
+console.log('iat', new Date(verifyResult.iat * 1000).toUTCString());
+// 解码: { 
+//       data: { username: 'Mr_D', password: 'this_is_a_password' },
+//       exp: 1546942395, 失效时间，秒级的时间戳。
+//       iat: 1546938795，jwt生成时间，秒级时间戳。
+//      }
+```
 
 ## OAuth(开放授权)
 
