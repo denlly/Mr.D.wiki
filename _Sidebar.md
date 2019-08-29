@@ -11,6 +11,8 @@
 #### [=Nodejs与Mongodb](Nodejs与Mongodb)
 #### [Koa鉴权](Koa鉴权)
 #### [Eggjs(30%)](Eggjs)
+#### [Eggjs实战](Eggjs实战)
+#### [ts与装饰器](ts与装饰器)
 
 ### 算法
 
