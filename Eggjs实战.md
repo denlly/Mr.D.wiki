@@ -528,6 +528,9 @@ module.exports = UploadController
 ## 参考文档
 
 生命周期文档
+
 https://eggjs.org/en/basics/app-start.html#mobileAside
+
+https://linuxhint.com/docker_compose_mongodb/
 
 
