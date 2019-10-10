@@ -7,6 +7,8 @@
 
 webpack is a module bundler.(模块打包⼯具)，Webpack可以看做是模块打包机：它做的事情是，分析你的项⽬结构，找到JavaScript模块以及其它的⼀些浏览器不能直接运⾏的拓展语⾔（Scss，TypeScript等），并将其打包为合适的格式以供浏览器使⽤。
 
+## 安装
+
 ```shell
 
 # 可以帮助我们在命令⾏⾥使⽤npx ,webpack等相关指令
